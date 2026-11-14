@@ -1,0 +1,155 @@
+{
+  "$comment": "Sample books for local development. Text written for Phoenix Books and dedicated to the public domain (CC0 1.0); audio synthesised with eSpeak NG.",
+  "provenance": {
+    "text": "Original text written for Phoenix Books and dedicated to the public domain (CC0 1.0).",
+    "speech": "Synthesised locally with eSpeak NG, voice \"en-gb\", 150 words per minute. eSpeak NG is GPL-3.0 software; its generated audio output is not a derivative of the program.",
+    "encoding": "ffmpeg, mono, 22050 Hz, 48 kbps."
+  },
+  "books": [
+    {
+      "id": "lantern-keepers-almanac",
+      "title": "The Lantern Keeper's Almanac",
+      "author": "Phoenix Books fixture text",
+      "narrator": "eSpeak NG synthetic voice",
+      "description": "A short sample book in four chapters, stored as three MP3 files. The second file holds two chapters, so the player has to move between files and between chapters inside a file.",
+      "cover": {
+        "background": "#3F4A2B",
+        "accent": "#D9C89A",
+        "motif": "lantern"
+      },
+      "format": "mp3",
+      "assets": [
+        {
+          "id": "lantern-part-1",
+          "file": "audio/lantern-part-1.mp3",
+          "format": "mp3",
+          "codec": "mp3 (libmp3lame, CBR)",
+          "bitrateKbps": 48,
+          "sampleRateHz": 22050,
+          "channels": 1,
+          "durationSec": 36.415,
+          "bytes": 218830,
+          "sha256": "20fe0be4163b382f948e98f18b269e3d776ef98005b347c7dc7c801c12b99ad5",
+          "chapters": [
+            {
+              "id": "lantern-ch1",
+              "title": "The First Wick",
+              "startSec": 0,
+              "durationSec": 36.362
+            }
+          ]
+        },
+        {
+          "id": "lantern-part-2",
+          "file": "audio/lantern-part-2.mp3",
+          "format": "mp3",
+          "codec": "mp3 (libmp3lame, CBR)",
+          "bitrateKbps": 48,
+          "sampleRateHz": 22050,
+          "channels": 1,
+          "durationSec": 51.54,
+          "bytes": 309579,
+          "sha256": "47e5294335e53e36612072c673542862a0cfe8c7ee164d0d12c99f124a60a6c0",
+          "chapters": [
+            {
+              "id": "lantern-ch2",
+              "title": "The Expected Ship",
+              "startSec": 0,
+              "durationSec": 26.177
+            },
+            {
+              "id": "lantern-ch3",
+              "title": "A Third Mast",
+              "startSec": 26.177,
+              "durationSec": 25.285
+            }
+          ]
+        },
+        {
+          "id": "lantern-part-3",
+          "file": "audio/lantern-part-3.mp3",
+          "format": "mp3",
+          "codec": "mp3 (libmp3lame, CBR)",
+          "bitrateKbps": 48,
+          "sampleRateHz": 22050,
+          "channels": 1,
+          "durationSec": 26.854,
+          "bytes": 161465,
+          "sha256": "101982bffd6c2625ba9bf4f57ae237edb261439ccf69ce8d98ce9254ec2697dc",
+          "chapters": [
+            {
+              "id": "lantern-ch4",
+              "title": "Lighting Up",
+              "startSec": 0,
+              "durationSec": 26.79
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiet-harbour-notes",
+      "title": "Notes from a Quiet Harbour",
+      "author": "Phoenix Books fixture text",
+      "narrator": "eSpeak NG synthetic voice",
+      "description": "A short sample book in three chapters, stored as one M4B file (AAC audio in an MP4 container) with embedded chapter markers. The app reads chapter times from its own catalogue metadata, not from the file.",
+      "cover": {
+        "background": "#2F3D46",
+        "accent": "#E7D6B8",
+        "motif": "waves"
+      },
+      "format": "m4b",
+      "assets": [
+        {
+          "id": "harbour-book",
+          "file": "audio/harbour-book.m4b",
+          "format": "m4b",
+          "codec": "aac-lc in MP4 (ipod muxer), embedded chapters",
+          "bitrateKbps": 48,
+          "sampleRateHz": 22050,
+          "channels": 1,
+          "durationSec": 64.785,
+          "bytes": 450283,
+          "sha256": "293b9c26891e0204fff7f8b90a5b6b94288055ff770c6c1f2a8b8ded23dd1a4d",
+          "chapters": [
+            {
+              "id": "harbour-ch1",
+              "title": "Morning Ropes",
+              "startSec": 0,
+              "durationSec": 23.128
+            },
+            {
+              "id": "harbour-ch2",
+              "title": "The Tide Table",
+              "startSec": 23.128,
+              "durationSec": 19.31
+            },
+            {
+              "id": "harbour-ch3",
+              "title": "Evening Bell",
+              "startSec": 42.439,
+              "durationSec": 22.346
+            }
+          ],
+          "embeddedChapters": [
+            {
+              "title": "Morning Ropes",
+              "startSec": 0,
+              "endSec": 23.128
+            },
+            {
+              "title": "The Tide Table",
+              "startSec": 23.128,
+              "endSec": 42.439
+            },
+            {
+              "title": "Evening Bell",
+              "startSec": 42.439,
+              "endSec": 64.785
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "phoenix-books-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Self-hostable Phoenix Books library server: a Cloudflare Worker with D1 and R2.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "setup:local": "node scripts/setup-local.ts",
+    "types": "wrangler types --env-interface CloudflareBindings worker-configuration.d.ts",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "dev": "wrangler dev --local --ip 127.0.0.1 --port 8787",
+    "typecheck": "wrangler types --env-interface CloudflareBindings worker-configuration.d.ts >/dev/null && tsc --noEmit && tsc --noEmit -p scripts/tsconfig.json",
+    "test": "vitest run",
+    "test:operator": "node --test --test-concurrency=1 scripts/remote/*.node.ts",
+    "dry-run": "wrangler deploy --dry-run --env production --outdir dist/production",
+    "ops": "node scripts/ops.ts",
+    "smoke": "node scripts/smoke.ts",
+    "check": "npm run typecheck && npm test && npm run test:operator && npm run dry-run",
+    "ops:remote": "node scripts/ops-remote.ts"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.5.1",
+    "@types/node": "24.19.2",
+    "typescript": "6.0.3",
+    "vitest": "5.1.0",
+    "wrangler": "4.157.0"
+  }
+}

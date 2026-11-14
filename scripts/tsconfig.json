@@ -1,0 +1,8 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": ["node", "../worker-configuration.d.ts"],
+    "lib": ["es2023"]
+  },
+  "include": ["./*.ts", "./remote/*.ts"]
+}

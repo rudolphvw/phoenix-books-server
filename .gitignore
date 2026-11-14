@@ -1,0 +1,11 @@
+node_modules/
+.wrangler/
+dist/
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+*.tsbuildinfo
+.DS_Store
+worker-configuration.d.ts
+!.dev.vars.example

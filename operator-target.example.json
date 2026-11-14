@@ -1,0 +1,12 @@
+{
+  "schema": "phoenix-books-server-target/v1",
+  "accountId": "<32-hex account ID from: npx wrangler whoami>",
+  "accountName": "<account name exactly as wrangler whoami shows it>",
+  "zoneName": "example.com",
+  "zoneId": "<32-hex zone ID from the domain's Overview page>",
+  "hostname": "books.example.com",
+  "databaseName": "phoenix-books",
+  "databaseId": "<UUID from: npx wrangler d1 create phoenix-books>",
+  "mediaOrigin": null,
+  "bucketName": "phoenix-books-media"
+}

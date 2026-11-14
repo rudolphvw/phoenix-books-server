@@ -1,0 +1,75 @@
+// Phoenix Books server: Wrangler configuration.
+//
+// The top level is for local work only: `npm run dev` (wrangler dev --local), the Vitest Workers
+// integration and the local operator CLI (`npm run ops`) all use Miniflare/workerd with state under
+// .wrangler/state. Nothing at the top level touches your Cloudflare account.
+//
+// `env.production` is a TEMPLATE for your own server. Replace every example value (marked EDIT)
+// before deploying; docs/self-hosting.md walks through it. With the placeholders left in, the
+// Worker still bundles (`npm run dry-run`) but cannot be deployed: the account ID is all zeros.
+// Secrets (AUTH_PEPPER, RESEND_API_KEY, ...) are set with `wrangler secret put`, never here.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "phoenix-books-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  // Invocation logs record request URLs, which for path-mode media grants contain the
+  // (short-lived) grant token, so they are disabled. The Worker's own structured logs never
+  // include tokens, codes, emails or push tokens.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } },
+  // Push stays "disabled" by default. There is deliberately NO "triggers" block: the Worker's
+  // scheduled handler (new-title push) never runs unless you add one (docs/configuration.md).
+  "vars": {
+    "ENVIRONMENT": "local",
+    "EMAIL_TRANSPORT": "local-sink",
+    "PUSH_DELIVERY": "disabled"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "phoenix-books-local",
+      "database_id": "00000000-0000-4000-8000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Private bucket for audio and covers. No public access and no r2.dev URL: downloads go only
+  // through the Worker's authenticated /v1/media/asset/<assetId> route.
+  "r2_buckets": [
+    { "binding": "MEDIA", "bucket_name": "phoenix-books-media-local" }
+  ],
+  "env": {
+    "production": {
+      // EDIT: your Cloudflare account ID (dashboard, Workers & Pages, right-hand column).
+      "account_id": "00000000000000000000000000000000",
+      // EDIT: the host listeners type into the app. It must be in a zone on this account.
+      "routes": [{ "pattern": "books.example.com", "custom_domain": true }],
+      "vars": {
+        "ENVIRONMENT": "production",
+        // "resend" (needs the RESEND_API_KEY secret), "cloudflare-email" (needs a send_email
+        // binding named EMAIL) or "none" (no email at all; see docs/configuration.md).
+        "EMAIL_TRANSPORT": "resend",
+        // EDIT: a sender address on a domain verified with your email provider.
+        "EMAIL_FROM": "signin@mail.example.com",
+        "PUSH_DELIVERY": "disabled",
+        // EDIT: https:// plus the host in "routes" above.
+        "PUBLIC_ORIGIN": "https://books.example.com",
+        "MEDIA_BACKEND": "r2",
+        // EDIT: the name the app shows for your server.
+        "SERVER_NAME": "Example Family Library"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "phoenix-books",
+          // EDIT: the UUID printed by `npx wrangler d1 create phoenix-books`.
+          "database_id": "00000000-0000-4000-8000-000000000000",
+          "migrations_dir": "migrations"
+        }
+      ],
+      // EDIT if you named the bucket differently in `npx wrangler r2 bucket create`.
+      "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "phoenix-books-media" }]
+    }
+  }
+}
