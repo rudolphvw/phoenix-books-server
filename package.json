@@ -1,6 +1,7 @@
 {
   "name": "phoenix-books-server",
   "version": "0.1.0",
+  "license": "MIT",
   "private": true,
   "description": "Self-hostable Phoenix Books library server: a Cloudflare Worker with D1 and R2.",
   "type": "module",

@@ -50,4 +50,7 @@ Phoenix Books for iPhone and Android connects to any Phoenix Books server: the l
 
 - **Book preparation toolkit.** Books are added from a manifest that lists each audio file with its size, SHA-256, duration and chapters ([format](docs/self-hosting.md#adding-books)). A tool that builds manifests and covers from a folder of MP3/M4B files will follow.
 - **Home storage gateway.** The Worker can read audio from a private HTTP gateway in front of your own storage (`MEDIA_BACKEND=origin`) instead of R2. The gateway itself is not published yet, so use R2.
-- **Licence.** None has been chosen yet. Until one is added, all rights are reserved.
+
+## Licence
+
+The server code is available under the [MIT License](LICENSE). The [sample manifest](samples/manifest.json) records the CC0 dedication for the original sample text and how the audio was generated. Only upload recordings, artwork and other material you have permission to share.

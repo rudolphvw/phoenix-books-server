@@ -111,13 +111,13 @@ describe('provider adapters (console path)', () => {
     await cloudflareEmailSender(binding, 'signin@mail.phoenixbooks.test', { now: () => now }).sendConsoleEmail!(invitation());
     expect(sent[0]).toMatchObject({ from: { name: 'Phoenix Books', email: 'signin@mail.phoenixbooks.test' }, to: 'new.listener@example.test', subject: INVITATION_SUBJECT });
     const failing: SendEmailBinding = { send: async () => Promise.reject(Object.assign(new Error('x'), { code: 'E_DAILY_LIMIT_EXCEEDED' })) };
-    expect(await fails(() => cloudflareEmailSender(failing, 'signin@mail.phoenixbooks.test').sendConsoleEmail!(invitation()))).toBe('cloudflare_daily_limit_exceeded');
+    expect(await fails(() => cloudflareEmailSender(failing, 'signin@mail.phoenixbooks.test', { now: () => now }).sendConsoleEmail!(invitation()))).toBe('cloudflare_daily_limit_exceeded');
   });
 
   it('the unconfigured sender refuses and the local sink records the rendered message', async () => {
     await expect(unconfiguredEmailSender.sendConsoleEmail!(invitation())).rejects.toBeInstanceOf(EmailNotConfiguredError);
     const to = uniqueEmail('sink');
-    await localSinkEmailSender(env.DB).sendConsoleEmail!(invitation({ to }));
+    await localSinkEmailSender(env.DB).sendConsoleEmail!(invitation({ to, expiresAt: Date.now() + 7 * 86_400_000 }));
     const row = await env.DB.prepare('SELECT kind, subject, body FROM dev_email_outbox WHERE to_email = ?').bind(to).first<{ kind: string; subject: string; body: string }>();
     expect(row).toMatchObject({ kind: 'invitation', subject: INVITATION_SUBJECT });
     expect(row!.body).toContain(TOKEN);
